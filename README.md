@@ -5,7 +5,7 @@ Everyone picks their own bauble, sets a 4-digit PIN, writes a wishlist and, afte
 they're buying for. Paolo is the head elf and runs everything from the **Elf HQ** tab.
 
 - **Budget:** €30 · **Gift swap:** Saturday 12 December, 19:00 at BoLo
-- **Kept apart:** Paolo & Frenkie, Sander & Ivana, Sophie & Gui, Philip & Nikki, Lasse & Gabi
+- **Kept apart:** Paolo & Frenkie, Sander & Ivana, Sophie & Gui, Philip & Nikki, Lasse & Gabi, Max & Kat
 
 Based on [Jelmer's Secret Santa 2026](https://github.com/jelmer408/secret-santa-2026).
 

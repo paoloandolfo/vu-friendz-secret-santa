@@ -31,7 +31,7 @@ on conflict (event_id, name) do update set avatar_url = excluded.avatar_url, is_
 insert into public.santa_exclusions (event_id, member_a, member_b)
 select e.id, least(a.id, b.id), greatest(a.id, b.id)
 from public.santa_events e
-join (values ('Paolo', 'Frenkie'), ('Sander', 'Ivana'), ('Sophie', 'Gui'), ('Philip', 'Nikki'), ('Lasse', 'Gabi')) as c(name_a, name_b) on true
+join (values ('Paolo', 'Frenkie'), ('Sander', 'Ivana'), ('Sophie', 'Gui'), ('Philip', 'Nikki'), ('Lasse', 'Gabi'), ('Max', 'Kat')) as c(name_a, name_b) on true
 join public.santa_members a on a.event_id = e.id and a.name = c.name_a
 join public.santa_members b on b.event_id = e.id and b.name = c.name_b
 where e.slug = 'vu-friendz-2026'
