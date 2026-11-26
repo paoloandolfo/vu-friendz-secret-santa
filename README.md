@@ -1,6 +1,6 @@
 # 🎅 Secret Santa 2026 · Amsterdam VU Friendz
 
-A Secret Santa app for Paolo, Frenkie, Philip, Kat, Lasse, Gabi, Gui, Nikki, Sander, Sophie & Ivana.
+A Secret Santa app for Paolo, Frenkie, Philip, Kat, Lasse, Gabi, Gui, Nikki, Sander, Sophie, Ivana & Max.
 Everyone picks their own bauble, sets a 4-digit PIN, writes a wishlist and, after the draw, unwraps who
 they're buying for. Paolo is the head elf and runs everything from the **Elf HQ** tab.
 

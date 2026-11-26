@@ -21,7 +21,8 @@ cross join (values
   ('Nikki', '/avatars/nikki.jpg', false),
   ('Sander', '/avatars/sander.jpg', false),
   ('Sophie', '/avatars/sophie.jpg', false),
-  ('Ivana', '/avatars/ivana.jpg', false)
+  ('Ivana', '/avatars/ivana.jpg', false),
+  ('Max', '/avatars/max.jpg', false)
 ) as v(name, avatar_url, is_admin)
 where e.slug = 'vu-friendz-2026'
 on conflict (event_id, name) do update set avatar_url = excluded.avatar_url, is_admin = excluded.is_admin;
