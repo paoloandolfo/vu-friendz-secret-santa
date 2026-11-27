@@ -64,7 +64,13 @@ export default function GamePage({ session, roster, details }) {
     return (
       <section className="game-page">
         <p className="game-page__setup">
-          Game night isn’t switched on yet. The head elf needs to run <code>supabase/04_game_night.sql</code> in Supabase.
+          {error.code === 'not_set_up'
+            ? <>Game night isn’t switched on yet. The head elf needs to run <code>supabase/04_game_night.sql</code> in Supabase.</>
+            : <>The game couldn’t load: {error.message}</>}
+          <br />
+          <small>Details for the head elf: <code>{error.code || 'unknown'}</code></small>
+          <br />
+          <button type="button" className="link-button" onClick={refresh}>try again</button>
         </p>
       </section>
     )

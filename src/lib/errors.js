@@ -46,5 +46,10 @@ export class SantaError extends Error {
 export function toSantaError(error) {
   if (error instanceof SantaError) return error
   if (error?.code === 'PGRST202') return new SantaError('not_set_up')
+  if (error?.message && !MESSAGES[error.message]) {
+    const unknown = new SantaError(error.message)
+    unknown.code = [error.code, error.message].filter(Boolean).join(': ')
+    return unknown
+  }
   return new SantaError(error?.message)
 }
