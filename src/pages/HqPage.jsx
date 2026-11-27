@@ -42,8 +42,8 @@ export default function HqPage({ session, roster, onRosterChange, swap }) {
           <div className="admin-section">
             <h3>Game night</h3>
             <p className="admin-section__note">
-              On {formatSwapDate(event.exchange_date)} you’ll run the game from here: shuffle the turn order,
-              then guide everyone through opening and stealing, turn by turn. Coming soon to this tab.
+              On {formatSwapDate(event.exchange_date)} open the <strong>Game</strong> tab: tick who’s at the table,
+              shuffle the turn order, then tap in each move. Everyone can follow along live on their own phone.
             </p>
             <p className="admin-section__note">
               You can remove any idea from the board (the × next to it), for example a duplicate.

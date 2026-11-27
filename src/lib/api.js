@@ -41,6 +41,16 @@ export const swapApi = {
   setReady: (token, ready) => call('santa_set_gift_ready', { p_token: token, p_ready: ready }),
 }
 
+// Game night: everyone can watch, only the head elf makes moves.
+export const gameApi = {
+  state: (token) => call('santa_game_state', { p_token: token }),
+  start: (token, players) => call('santa_admin_game_start', { p_token: token, p_players: players }),
+  open: (token, version, label) => call('santa_admin_game_open', { p_token: token, p_version: version, p_label: label || null }),
+  steal: (token, version, giftId) => call('santa_admin_game_steal', { p_token: token, p_version: version, p_gift_id: giftId }),
+  undo: (token) => call('santa_admin_game_undo', { p_token: token }),
+  reset: (token) => call('santa_admin_game_reset', { p_token: token }),
+}
+
 export const adminApi = {
   saveEvent: (token, { title, budget, exchangeDate }) =>
     call('santa_admin_save_event', {

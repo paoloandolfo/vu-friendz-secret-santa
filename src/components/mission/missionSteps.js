@@ -26,7 +26,7 @@ export function missionSteps({ details, swap }) {
       label: 'Game night',
       detail: `${formatSwapDate(details.exchange_date)} · bring your gift`,
       done: false,
-      locked: true,
+      action: { tab: 'game', label: 'Game' },
     },
   ]
 }
