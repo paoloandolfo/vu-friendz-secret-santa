@@ -82,8 +82,8 @@ export default function Onboarding({ me, names, onDone }) {
               <SketchButton variant="secondary" size="sm" onClick={() => go(index - 1)}>Back</SketchButton>
             )}
             {last ? (
-              <SketchButton variant="pine" onClick={() => onDone('wishlist')} autoFocus>
-                Write my wishlist <Icon name="arrowRight" strokeWidth={2.4} />
+              <SketchButton variant="pine" onClick={() => onDone('ideas')} autoFocus>
+                See the idea board <Icon name="arrowRight" strokeWidth={2.4} />
               </SketchButton>
             ) : (
               <SketchButton onClick={() => go(index + 1)} autoFocus>

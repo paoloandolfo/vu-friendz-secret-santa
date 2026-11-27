@@ -6,7 +6,7 @@ import { firstName } from '../../lib/names'
 import { useAdminAction } from '../../hooks/useAdminAction'
 import { useConfirm } from '../../context/confirm'
 
-export default function MemberManager({ token, members, onRosterChange }) {
+export default function MemberManager({ token, members, wrapped = [], onRosterChange }) {
   const { busy, run } = useAdminAction(onRosterChange)
   const confirm = useConfirm()
 
@@ -16,7 +16,7 @@ export default function MemberManager({ token, members, onRosterChange }) {
   const reset = async (member) => {
     const ok = await confirm({
       title: `Reset ${firstName(member.name)}’s PIN?`,
-      body: 'They pick a new one next time they visit. Their match and wishlist stay the same.',
+      body: 'They pick a new one next time they visit. Their gift pick and wrapped status stay the same.',
       confirmLabel: 'Reset PIN',
     })
     if (ok) run(`reset-${member.id}`, () => adminApi.resetPin(token, member.id), 'PIN reset')
@@ -25,7 +25,7 @@ export default function MemberManager({ token, members, onRosterChange }) {
   const remove = async (member) => {
     const ok = await confirm({
       title: `Remove ${firstName(member.name)}?`,
-      body: 'Their wishlist goes with them.',
+      body: 'If they had picked an idea, it goes back on the board.',
       confirmLabel: 'Remove',
       tone: 'danger',
     })
@@ -41,6 +41,7 @@ export default function MemberManager({ token, members, onRosterChange }) {
             <MemberRow
               key={member.id}
               member={member}
+              wrapped={wrapped.includes(member.id)}
               busy={Boolean(busy)}
               onReset={() => reset(member)}
               onRemove={() => remove(member)}

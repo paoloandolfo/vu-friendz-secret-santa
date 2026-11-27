@@ -10,14 +10,14 @@ import CrewCard from '../components/crew/CrewCard'
 import { crewCounts, filterCrew } from '../components/crew/crewFilterRules'
 import './CrewPage.css'
 
-export default function CrewPage({ session, roster, details }) {
+export default function CrewPage({ session, roster, details, swap }) {
   const [filter, setFilter] = useState('all')
   if (!roster) return <Loader />
 
-  const { me, wishes } = session.data
+  const { me } = session.data
   const { members } = roster
   const counts = crewCounts(members)
-  const drawn = Boolean(details.drawn_at)
+  const wrapped = new Set(swap.state?.wrapped ?? [])
   const shown = filterCrew(members, filter)
 
   return (
@@ -25,11 +25,9 @@ export default function CrewPage({ session, roster, details }) {
       <PageHeader
         kicker={details.title}
         title={<>Meet the <Highlight>crew</Highlight></>}
-        subtitle={drawn
-          ? 'Names are drawn! Nobody knows who has whom, not even the head elf.'
-          : counts.pending
-            ? `${counts.pending} still to sign up. Give them a friendly nudge!`
-            : 'Everyone’s in. Now we wait for the head elf to draw names.'}
+        subtitle={counts.pending
+          ? `${counts.pending} still to sign up. Give them a friendly nudge!`
+          : `Everyone’s in! ${wrapped.size} of ${counts.all} gifts wrapped so far.`}
         aside={<CrewMeter joined={counts.joined} total={counts.all} />}
       />
 
@@ -47,7 +45,7 @@ export default function CrewPage({ session, roster, details }) {
             <CrewCard
               member={member}
               isMe={member.id === me.id}
-              wishCount={member.id === me.id ? wishes.length : member.wish_count}
+              wrapped={wrapped.has(member.id)}
             />
           </li>
         ))}
@@ -57,7 +55,7 @@ export default function CrewPage({ session, roster, details }) {
 
       <p className="crew-page__footnote">
         <Icon name="shield" size={18} />
-        The crew only sees who’s signed up. Matches and wishlists stay secret.
+        The crew only sees who’s signed up and whose gift is wrapped. Nobody sees what anyone is bringing.
       </p>
     </section>
   )

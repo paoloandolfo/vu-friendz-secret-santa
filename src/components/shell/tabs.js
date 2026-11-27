@@ -1,6 +1,6 @@
 export const TABS = [
   { id: 'mission', label: 'Mission', icon: 'gift' },
-  { id: 'wishlist', label: 'Wishlist', icon: 'list' },
+  { id: 'ideas', label: 'Ideas', icon: 'list' },
   { id: 'crew', label: 'Crew', icon: 'crew' },
   { id: 'hq', label: 'Elf HQ', icon: 'hat', adminOnly: true },
 ]

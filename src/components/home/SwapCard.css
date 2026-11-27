@@ -1,0 +1,40 @@
+.swap-card {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+}
+
+.swap-card__gift {
+  width: min(190px, 60%);
+}
+
+.swap-card__meter {
+  width: min(320px, 100%);
+}
+
+.swap-card__meter p {
+  margin-bottom: 0.3rem;
+}
+
+.swap-card__rules {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 0.3rem;
+  text-align: left;
+  list-style: none;
+}
+
+.swap-card__rules li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  line-height: 1.4;
+}
+
+.swap-card__rules .icon {
+  flex: none;
+  margin-top: 1px;
+  color: var(--berry);
+}

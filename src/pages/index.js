@@ -1,11 +1,11 @@
 import MissionPage from './MissionPage'
-import WishlistPage from './WishlistPage'
+import IdeasPage from './IdeasPage'
 import CrewPage from './CrewPage'
 import HqPage from './HqPage'
 
 export const PAGES = {
   mission: MissionPage,
-  wishlist: WishlistPage,
+  ideas: IdeasPage,
   crew: CrewPage,
   hq: HqPage,
 }

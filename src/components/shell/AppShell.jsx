@@ -8,20 +8,20 @@ import { PAGES } from '../../pages'
 import { resolveTab, tabsFor } from './tabs'
 import { tabBadges } from './tabBadges'
 import { useHashRoute } from '../../hooks/useHashRoute'
-import { useReveal } from '../../hooks/useReveal'
+import { useSwap } from '../../hooks/useSwap'
 import { useTabDirection } from '../../hooks/useTabDirection'
 import { firstName } from '../../lib/names'
 import './AppShell.css'
 
 export default function AppShell({ session, roster, onRosterChange, onSignOut, onboarding, onOnboarded }) {
-  const { me, event, wishes, target } = session.data
+  const { me, event } = session.data
   const details = roster?.event ?? event
   const tabs = useMemo(() => tabsFor(me), [me])
   const [route, navigate] = useHashRoute()
   const active = resolveTab(route, tabs)
   const direction = useTabDirection(active, tabs)
-  const reveal = useReveal(me.id, event.drawn_at)
-  const badges = tabBadges({ wishes, event, target, revealed: reveal.revealed })
+  const swap = useSwap(session.token)
+  const badges = tabBadges({ swap })
   const Page = PAGES[active]
 
   const finishOnboarding = useCallback((tab) => {
@@ -42,7 +42,7 @@ export default function AppShell({ session, roster, onRosterChange, onSignOut, o
               session={session}
               roster={roster}
               details={details}
-              reveal={reveal}
+              swap={swap}
               navigate={navigate}
               onRosterChange={onRosterChange}
             />

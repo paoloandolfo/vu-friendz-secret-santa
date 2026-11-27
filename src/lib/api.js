@@ -29,6 +29,18 @@ export const api = {
     call('santa_remove_wish', { p_token: token, p_wish_id: wishId }),
 }
 
+// Gift swap: the shared idea board and the "my gift is wrapped" check-in.
+export const swapApi = {
+  state: (token) => call('santa_swap_state', { p_token: token }),
+  addIdea: (token, body, link, claim) =>
+    call('santa_add_idea', { p_token: token, p_body: body, p_link: link || null, p_claim: Boolean(claim) }),
+  claim: (token, ideaId) => call('santa_claim_idea', { p_token: token, p_idea_id: ideaId }),
+  release: (token) => call('santa_release_idea', { p_token: token }),
+  remove: (token, ideaId) => call('santa_remove_idea', { p_token: token, p_idea_id: ideaId }),
+  heart: (token, ideaId, on) => call('santa_heart_idea', { p_token: token, p_idea_id: ideaId, p_on: on }),
+  setReady: (token, ready) => call('santa_set_gift_ready', { p_token: token, p_ready: ready }),
+}
+
 export const adminApi = {
   saveEvent: (token, { title, budget, exchangeDate }) =>
     call('santa_admin_save_event', {

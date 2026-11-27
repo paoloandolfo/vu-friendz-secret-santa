@@ -1,0 +1,103 @@
+.my-gift {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.4rem 1.4rem 1.2rem;
+}
+
+.my-gift__doodle {
+  width: min(150px, 50%);
+  margin: -0.3rem auto 0;
+}
+
+.my-gift__title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--pine);
+}
+
+.my-gift__label {
+  font-size: var(--text-xs);
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.my-gift__body {
+  font-family: var(--font-hand);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.my-gift__release {
+  margin-top: 0.2rem;
+  font-size: 1.1rem;
+}
+
+.my-gift__empty {
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.my-gift__ready {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  background: var(--paper);
+  border: 2px dashed var(--ink-faint);
+  border-radius: var(--wobbly-radius);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.my-gift__ready:hover {
+  border-color: var(--pine);
+}
+
+.my-gift__ready.is-ready {
+  background: #eef6f0;
+  border-style: solid;
+  border-color: var(--pine-soft);
+}
+
+.my-gift__ready strong {
+  display: block;
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  line-height: 1.1;
+}
+
+.my-gift__ready small {
+  font-size: var(--text-sm);
+  color: var(--ink-soft);
+}
+
+.my-gift__meter p {
+  margin-bottom: 0.3rem;
+  font-size: var(--text-sm);
+}
+
+.my-gift__privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.75rem 0.85rem;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  color: var(--pine);
+  background: #eef6f0;
+  border: 1.5px dashed var(--pine-soft);
+  border-radius: var(--wobbly-radius);
+}
+
+.my-gift__privacy .icon {
+  flex: none;
+  margin-top: 1px;
+}

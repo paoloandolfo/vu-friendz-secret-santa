@@ -1,6 +1,6 @@
-export function tabBadges({ wishes, event, target, revealed }) {
+export function tabBadges({ swap }) {
+  const state = swap?.state
   return {
-    mission: event.drawn_at && target && !revealed ? { label: '1', title: 'Your match is ready to unwrap' } : null,
-    wishlist: wishes.length === 0 ? { title: 'Your wishlist is still empty' } : null,
+    ideas: state && !state.my_idea && !state.gift_ready ? { title: 'You haven’t picked a gift yet' } : null,
   }
 }

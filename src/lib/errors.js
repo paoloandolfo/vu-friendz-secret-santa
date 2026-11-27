@@ -18,6 +18,11 @@ const MESSAGES = {
   code_required: 'Enter the group code to come in.',
   bad_access_code: 'That’s not the magic word. Check the code with your head elf.',
   invalid_code: 'Group codes need 4 to 40 characters.',
+  invalid_idea: 'Ideas need some words (120 characters max).',
+  too_many_ideas: 'That’s 15 ideas from you already. Remove one to add another.',
+  idea_taken: 'Someone just grabbed that one! Pick another idea.',
+  idea_gone: 'That idea isn’t on the board anymore.',
+  not_your_idea: 'Only the person who added an idea (or the head elf) can remove it.',
   no_valid_draw: 'No draw works with these keep-apart pairs. Remove a pair and try again.',
   invalid_exclusion: 'Pick two different people to keep apart.',
 }

@@ -1,39 +1,32 @@
-import { firstName, plural } from '../../lib/names'
 import { formatSwapDate } from '../../lib/dates'
 
-export function missionSteps({ event, details, wishes, roster, target, revealed }) {
-  const members = roster?.members ?? []
-  const joined = members.filter((m) => m.joined).length
-  const drawn = Boolean(event.drawn_at)
-
-  let unwrapDetail = 'Unlocks after the draw'
-  if (drawn && revealed) unwrapDetail = `It’s ${firstName(target.name)}!`
-  else if (drawn && target) unwrapDetail = 'Tap the present to open it'
-  else if (drawn) unwrapDetail = 'You missed this draw'
+export function missionSteps({ details, swap }) {
+  const mine = swap?.my_idea
+  const ready = Boolean(swap?.gift_ready)
+  const picked = Boolean(mine) || ready
 
   return [
     { id: 'pin', label: 'Pick your secret PIN', detail: 'You’re on the list', done: true },
     {
-      id: 'wishlist',
-      label: 'Write your wishlist',
-      detail: wishes.length ? `${plural(wishes.length, 'wish', 'wishes')} so far` : 'Give your Santa a few hints',
-      done: wishes.length > 0,
-      action: { tab: 'wishlist', label: wishes.length ? 'Edit' : 'Start' },
+      id: 'pick',
+      label: 'Pick a gift idea',
+      detail: mine ? `You’re bringing: ${mine.body}` : ready ? 'Sorted your own way' : 'Claim one from the board, or add your own',
+      done: picked,
+      action: { tab: 'ideas', label: picked ? 'Board' : 'Pick' },
     },
     {
-      id: 'draw',
-      label: 'Wait for the draw',
-      detail: drawn ? 'Names are in!' : `${joined} of ${members.length} elves signed up`,
-      done: drawn,
-      action: drawn ? null : { tab: 'crew', label: 'Crew' },
+      id: 'wrap',
+      label: 'Buy it and wrap it',
+      detail: `Around ${details.budget}, no name tag`,
+      done: ready,
+      action: ready ? null : { tab: 'ideas', label: 'Done?' },
     },
-    { id: 'unwrap', label: 'Unwrap your match', detail: unwrapDetail, done: revealed, locked: !drawn },
     {
-      id: 'gift',
-      label: `Find a gift around ${details.budget}`,
-      detail: `Bring it wrapped on ${formatSwapDate(details.exchange_date)}`,
+      id: 'night',
+      label: 'Game night',
+      detail: `${formatSwapDate(details.exchange_date)} · bring your gift`,
       done: false,
-      locked: !revealed,
+      locked: true,
     },
   ]
 }
